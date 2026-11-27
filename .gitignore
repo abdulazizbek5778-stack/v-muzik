@@ -1,0 +1,50 @@
+# ════════════════════════════════════════
+#  V.Muzik Bot — .gitignore
+# ════════════════════════════════════════
+
+# Maxfiy ma'lumotlar (BOT_TOKEN va boshqalar)
+.env
+.env.*
+!.env.example
+
+# Python kesh fayllari
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual muhit (venv)
+venv/
+.venv/
+env/
+
+# Ma'lumotlar bazasi (foydalanuvchi ma'lumotlari)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Lokal JSON ma'lumotlar (music_db.json va h.k.)
+music_db.json
+
+# Vaqtinchalik fayllar (yuklab olingan audio, kesh)
+tmp/
+temp/
+downloads/
+cache/
+*.mp3
+*.m4a
+*.part
+*.ytdl
+
+# Tahrirlovchi va OS fayllari
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Loglar
+*.log
+logs/
