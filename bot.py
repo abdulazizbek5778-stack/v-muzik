@@ -1,3 +1,4 @@
+import os
 import asyncio
 import logging
 
@@ -10,6 +11,15 @@ from config import load_config
 from database import Database
 from handlers import start_router, add_music_router, search_router
 from services import MusicAPIService, AudioDownloader
+
+
+from aiogram.client.session.aiohttp import AiohttpSession
+
+proxy_url = os.getenv("HTTPS_PROXY") or os.getenv("https_proxy")
+session = AiohttpSession(proxy=proxy_url) if proxy_url else AiohttpSession()
+
+
+
 
 # Loglash sozlamalari
 logging.basicConfig(
@@ -32,6 +42,7 @@ async def main() -> None:
 
     bot = Bot(
         token=config.bot_token,
+        session=session,
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
     )
     dp = Dispatcher(storage=MemoryStorage())
